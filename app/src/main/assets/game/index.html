@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CDGV - 幻幻小录书</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #GameDiv { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #000; }
+    #GameCanvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; outline: none; }
+    /* Hidden until the port layer has applied the replacement backgrounds (see port/port.js). */
+    #GameCanvas.port-hidden { visibility: hidden !important; }
+    #splash { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #000; display: none; z-index: 2; }
+    #splash .progress-bar { position: absolute; left: 25%; right: 25%; top: 90%; height: 6px; background: #333; }
+    #splash .progress-bar span { display: block; height: 100%; width: 0%; background: #f5c542; }
+  </style>
+</head>
+<body>
+  <div id="GameDiv">
+    <div id="splash"><div class="progress-bar"><span></span></div></div>
+    <canvas id="GameCanvas" class="port-hidden" style="visibility:hidden" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+  </div>
+  <script>
+    // Default to Vietnamese once per profile. The flag means a player who later switches language
+    // in the game keeps their choice.
+    (function () {
+      if (!localStorage.getItem('port_default_vi_applied')) {
+        localStorage.setItem('current_language', 'vi');
+        localStorage.setItem('port_default_vi_applied', '1');
+        // Profiles that already started in English are switched once (see PATCHES for new profiles).
+      }
+    })();
+  </script>
+  <script>
+    // Edge layout (side button columns at the window edges) is on by default.
+    // Turn it off with ?edge=0 (runtime: SPLENDID_EDGE=0).
+    window.PORT_EDGE_UI = !/[?&]edge=0\b/.test(location.search);
+  </script>
+  <!-- Order matters: settings define window._CCSettings, the HTML5 engine defines cc, main.js defines window.boot. -->
+  <script src="src/settings.3ebf7.js"></script>
+  <script src="src/cocos2d-js-min.js"></script>
+  <script src="port/round_numbers.js"></script>
+  <script src="port/profile_card_hide.js"></script>
+  <script src="port/port.js"></script>
+  <script src="port/career_events.js"></script>
+  <script src="port/tu_tien/event_major.js"></script>
+  <script src="port/tu_tien.js"></script>
+  <script src="main.js"></script>
+  <script>window.boot();</script>
+  <script>
+    // Port layer: local persistence. The game's own cloud save is replaced by local saves
+    // (see PATCHES in tools/build_game.py). Save periodically and whenever the window is hidden or closed.
+    (function () {
+      function save() {
+        try { if (window.__playerData) window.__playerData.saveData(); } catch (e) { console.error('save failed', e); }
+      }
+      setInterval(save, 10000);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+      window.addEventListener('pagehide', save);
+      window.addEventListener('beforeunload', save);
+    })();
+  </script>
+</body>
+</html>

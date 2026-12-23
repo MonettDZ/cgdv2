@@ -1,0 +1,83 @@
+
+ti_sheng.png
+size: 1532,533
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang_xuan_0
+  rotate: false
+  xy: 1277, 9
+  size: 140, 60
+  orig: 350, 350
+  offset: 114, 19
+  index: -1
+guang_xuan_11
+  rotate: false
+  xy: 2, 265
+  size: 341, 266
+  orig: 350, 350
+  offset: 9, 18
+  index: -1
+guang_xuan_12
+  rotate: false
+  xy: 2, 2
+  size: 338, 261
+  orig: 350, 350
+  offset: 12, 21
+  index: -1
+guang_xuan_14
+  rotate: false
+  xy: 345, 274
+  size: 336, 257
+  orig: 350, 350
+  offset: 14, 22
+  index: -1
+guang_xuan_16
+  rotate: false
+  xy: 345, 23
+  size: 319, 249
+  orig: 350, 350
+  offset: 24, 25
+  index: -1
+guang_xuan_17
+  rotate: false
+  xy: 973, 14
+  size: 302, 242
+  orig: 350, 350
+  offset: 33, 24
+  index: -1
+guang_xuan_2
+  rotate: false
+  xy: 1277, 71
+  size: 217, 130
+  orig: 350, 350
+  offset: 68, 14
+  index: -1
+guang_xuan_4
+  rotate: true
+  xy: 1329, 203
+  size: 328, 201
+  orig: 350, 350
+  offset: 3, 12
+  index: -1
+guang_xuan_5
+  rotate: false
+  xy: 666, 21
+  size: 305, 242
+  orig: 350, 350
+  offset: 12, 12
+  index: -1
+guang_xuan_7
+  rotate: false
+  xy: 1007, 258
+  size: 320, 273
+  orig: 350, 350
+  offset: 11, 18
+  index: -1
+guang_xuan_9
+  rotate: false
+  xy: 683, 265
+  size: 322, 266
+  orig: 350, 350
+  offset: 17, 21
+  index: -1
