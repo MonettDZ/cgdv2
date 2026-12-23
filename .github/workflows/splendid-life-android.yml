@@ -1,0 +1,73 @@
+name: Splendid Life Android ARM64 Build
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android/splendid-life-android/**'
+      - '.github/workflows/splendid-life-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: android/splendid-life-android
+        run: |
+          gradle --no-daemon clean assembleDebug
+
+      - name: Verify APK
+        id: verify
+        working-directory: android/splendid-life-android
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK"
+          echo "apk_path=$APK" >> "$GITHUB_OUTPUT"
+          sha256sum "$APK"
+
+      - name: Publish APK Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="splendid-life-android-${GITHUB_RUN_NUMBER}"
+          APK="android/splendid-life-android/app/build/outputs/apk/debug/app-debug.apk"
+
+          gh release create "$TAG" "$APK#Splendid-Life-Android.apk" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "Splendid Life Android Build ${GITHUB_RUN_NUMBER}" \
+            --notes "Automatically built Android APK.
+
+          Source commit: ${GITHUB_SHA}
+          Build number: ${GITHUB_RUN_NUMBER}
+          Build type: Debug APK"

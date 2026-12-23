@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.splendidlife.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.splendidlife.android'
+        minSdk 23
+        targetSdk 28
+        versionCode 270023
+        versionName '27.0.23-android-arm64'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug { minifyEnabled false }
+    }
+}

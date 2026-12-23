@@ -1,0 +1,41 @@
+
+tu_biao1.png
+size: 457,183
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+01_1
+  rotate: false
+  xy: 252, 14
+  size: 58, 48
+  orig: 59, 48
+  offset: 0, 0
+  index: -1
+01_2
+  rotate: false
+  xy: 312, 36
+  size: 23, 26
+  orig: 25, 28
+  offset: 1, 1
+  index: -1
+01_3
+  rotate: true
+  xy: 370, 58
+  size: 123, 85
+  orig: 125, 87
+  offset: 1, 1
+  index: -1
+01_4
+  rotate: true
+  xy: 2, 2
+  size: 179, 248
+  orig: 179, 248
+  offset: 0, 0
+  index: -1
+bai_jin
+  rotate: false
+  xy: 252, 64
+  size: 116, 117
+  orig: 128, 128
+  offset: 8, 6
+  index: -1
